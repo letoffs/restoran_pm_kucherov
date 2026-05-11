@@ -1,0 +1,213 @@
+﻿<Page x:Class="pr3.Pages.StaffListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      xmlns:local="clr-namespace:pr3.Pages"
+      mc:Ignorable="d" 
+      Title="Список сотрудников"
+      Background="White"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <local:PhotoConverter x:Key="PhotoConverter"/>
+        <local:VisibilityConverter x:Key="VisibilityConverter"/>
+        <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" 
+                Background="#FF498C51" 
+                CornerRadius="5" 
+                Padding="10" 
+                Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="Список сотрудников" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+
+                <Button Grid.Column="1" 
+                        x:Name="btnAddStaff"
+                        Content="+ Добавить сотрудника" 
+                        Width="180"
+                        Height="40"
+                        Click="btnAddStaff_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Панель поиска и фильтрации -->
+        <Border Grid.Row="1" 
+                Background="#FFF0F8F0" 
+                CornerRadius="5" 
+                Padding="10" 
+                Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Поиск по ФИО -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="Поиск:" 
+                               VerticalAlignment="Center" 
+                               Margin="5,0,10,0"
+                               FontSize="14"/>
+                    <TextBox x:Name="tbSearch" 
+                             Width="300" 
+                             Height="35"
+                             Padding="5"
+                             FontSize="14"
+                             TextChanged="tbSearch_TextChanged"/>
+                </StackPanel>
+
+                <!-- Фильтр по должности -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Text="Должность:" 
+                               VerticalAlignment="Center" 
+                               Margin="5,0,10,0"
+                               FontSize="14"/>
+                    <ComboBox x:Name="cbPositionFilter" 
+                              Width="150" 
+                              Height="35"
+                              FontSize="14"
+                              SelectionChanged="cbPositionFilter_SelectionChanged">
+                        <ComboBoxItem Content="Все" IsSelected="True"/>
+                        <ComboBoxItem Content="Официант"/>
+                        <ComboBoxItem Content="Повар"/>
+                        <ComboBoxItem Content="Администратор"/>
+                        <ComboBoxItem Content="Шеф-повар"/>
+                        <ComboBoxItem Content="Бариста"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Список сотрудников -->
+        <ListView x:Name="lvStaff" 
+                  Grid.Row="2"
+                  MouseDoubleClick="lvStaff_MouseDoubleClick"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" 
+                            CornerRadius="5" 
+                            Margin="0,0,0,5" 
+                            Padding="10"
+                            BorderBrush="#FFDDDDDD"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Фото сотрудника -->
+                            <Border Grid.Column="0" 
+                                    Width="60" 
+                                    Height="60" 
+                                    CornerRadius="30" 
+                                    Background="#FFE0E0E0"
+                                    BorderBrush="#FF498C51"
+                                    BorderThickness="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                                <Grid>
+                                    <!-- Если есть фото, показываем его -->
+                                    <Image Source="{Binding photo_data, Converter={StaticResource PhotoConverter}}" 
+                                           Width="60" Height="60"
+                                           Stretch="UniformToFill"
+                                           Visibility="{Binding photo_data, Converter={StaticResource VisibilityConverter}}">
+                                        <Image.Clip>
+                                            <EllipseGeometry RadiusX="30" RadiusY="30" Center="30,30"/>
+                                        </Image.Clip>
+                                    </Image>
+
+                                    <!-- Если нет фото, показываем заглушку -->
+                                    <Border Background="#FFE0E0E0"
+                                            Width="60" Height="60"
+                                            CornerRadius="30"
+                                            Visibility="{Binding photo_data, Converter={StaticResource NullToVisibilityConverter}}">
+                                        <TextBlock Text="👤" 
+                                                   FontSize="30" 
+                                                   HorizontalAlignment="Center" 
+                                                   VerticalAlignment="Center"
+                                                   Foreground="#FF888888"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- ФИО -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="15,0">
+                                <TextBlock Text="{Binding last_name}" 
+                                           FontWeight="Bold"
+                                           FontSize="16"/>
+                                <TextBlock Text="{Binding first_name}" 
+                                           FontSize="14"
+                                           Foreground="#FF666666"/>
+                            </StackPanel>
+
+                            <!-- Должность -->
+                            <TextBlock Grid.Column="2" 
+                                       Text="{Binding position}" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"/>
+
+                            <!-- Телефон -->
+                            <TextBlock Grid.Column="3" 
+                                       Text="{Binding phone_number}" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+
+                            <!-- Дата найма -->
+                            <TextBlock Grid.Column="4" 
+                                       Text="{Binding hire_date, StringFormat={}{0:dd.MM.yyyy}}" 
+                                       VerticalAlignment="Center"
+                                       FontSize="14"/>
+
+                            <!-- Кнопка удаления -->
+                            <Button Grid.Column="5" 
+                                    Content="✖" 
+                                    Width="35" 
+                                    Height="35"
+                                    Background="#FFFF6B6B"
+                                    Foreground="White"
+                                    FontSize="18"
+                                    FontWeight="Bold"
+                                    BorderThickness="0"
+                                    ToolTip="Удалить сотрудника"
+                                    Click="btnDelete_Click"
+                                    Tag="{Binding staff_id}"
+                                    HorizontalAlignment="Center"
+                                    Cursor="Hand"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

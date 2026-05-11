@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3f02b25bebe7418a8db610405cd90c89" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="pz4Model1.Customers" Width="1.5" PointX="3" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Menu_Categories" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Menu_Items" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Order_Items" Width="1.5" PointX="7.875" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Orders" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Reservations" Width="1.5" PointX="7.875" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Restaurants" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Staff" Width="1.5" PointX="3" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.sysdiagrams" Width="1.5" PointX="7.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Tables" Width="1.5" PointX="5.125" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="pz4Model1.Users" Width="1.5" PointX="7.875" PointY="4.125" IsExpanded="true" />
+        <AssociationConnector Association="pz4Model1.FK__Orders__customer__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Reservati__custo__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Menu_Item__categ__3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Order_Ite__item___5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Order_Ite__order__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Orders__restaura__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Orders__staff_id__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Reservati__table__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Staff__restauran__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="pz4Model1.FK__Tables__restaura__47DBAE45" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
